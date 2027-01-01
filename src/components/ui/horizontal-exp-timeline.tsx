@@ -44,22 +44,22 @@ const STYLE = {
     purple: {
         bar: 'from-purple-700 via-purple-500 to-purple-400',
         glow: 'oklch(0.541 0.281 293 / 0.55)',
-        text: 'text-purple-300',
+        text: 'text-purple-700 dark:text-purple-300',
         dot: 'bg-purple-400',
         dotGlow: 'shadow-[0_0_10px_3px_oklch(0.541_0.281_293/0.8)]',
     },
     cyan: {
         bar: 'from-cyan-700 via-cyan-500 to-cyan-400',
         glow: 'oklch(0.65 0.2 210 / 0.5)',
-        text: 'text-cyan-400',
+        text: 'text-cyan-700 dark:text-cyan-400',
         dot: 'bg-cyan-400',
         dotGlow: 'shadow-[0_0_10px_3px_oklch(0.75_0.18_210/0.8)]',
     },
     'cyan-bright': {
-        bar: 'from-cyan-400 via-sky-300 to-white',
+        bar: 'from-cyan-400 via-sky-300 to-sky-500 dark:to-white',
         glow: 'oklch(0.85 0.15 200 / 0.65)',
-        text: 'text-sky-200',
-        dot: 'bg-white',
+        text: 'text-sky-700 dark:text-sky-200',
+        dot: 'bg-sky-500 dark:bg-white',
         dotGlow: 'shadow-[0_0_14px_4px_rgba(255,255,255,0.6)]',
     },
 } as const;
@@ -120,7 +120,7 @@ export function HorizontalExpTimeline() {
                             </div>
 
                             {/* Bar track */}
-                            <div className='relative h-3 w-full rounded-full bg-white/5'>
+                            <div className='relative h-3 w-full rounded-full bg-foreground/5'>
                                 <motion.div
                                     className={`absolute top-0 h-full rounded-full bg-gradient-to-r ${s.bar}`}
                                     style={{
