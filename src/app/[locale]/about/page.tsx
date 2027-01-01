@@ -8,7 +8,8 @@ import { breadcrumbSchema, profilePageSchema } from '@/lib/seo/schemas';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Mail, Github, Linkedin, Code2, Bot, Users } from 'lucide-react';
+import { GithubIcon, LinkedinIcon } from '@/components/ui/brand-icons';
+import { Mail, Code2, Bot, Users } from 'lucide-react';
 import { TypingText, TypingTextCursor } from '@/components/ui/typing-text';
 import { SpotlightCard } from '@/components/ui/spotlight-card';
 import type { Metadata } from 'next';
@@ -181,7 +182,7 @@ export default async function AboutPage({ params }: Props) {
                             aria-label='LinkedIn'
                             className='text-muted-foreground hover:text-foreground transition-colors'
                         >
-                            <Linkedin className='h-5 w-5' />
+                            <LinkedinIcon className='h-5 w-5' />
                         </Link>
                         <Link
                             href='https://github.com/thobenayann'
@@ -190,7 +191,7 @@ export default async function AboutPage({ params }: Props) {
                             aria-label='GitHub'
                             className='text-muted-foreground hover:text-foreground transition-colors'
                         >
-                            <Github className='h-5 w-5' />
+                            <GithubIcon className='h-5 w-5' />
                         </Link>
                         <Link
                             href='mailto:thobena.yann@gmail.com'
@@ -288,7 +289,7 @@ export default async function AboutPage({ params }: Props) {
                         rel='noopener noreferrer'
                         className='inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors'
                     >
-                        <Linkedin className='h-4 w-4' />
+                        <LinkedinIcon className='h-4 w-4' />
                         {t('cta.linkedin')}
                     </Link>
                     <Link

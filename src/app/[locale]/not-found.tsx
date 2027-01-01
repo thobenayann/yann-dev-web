@@ -74,7 +74,7 @@ export default function NotFound() {
             >
                 <Link
                     href={`/${locale}`}
-                    className='inline-flex items-center gap-2 rounded-xl bg-white/10 border border-white/15 px-5 py-2.5 text-sm font-medium hover:bg-white/15 hover:border-white/25 transition-all duration-200'
+                    className='inline-flex items-center gap-2 rounded-xl bg-foreground/10 border border-foreground/15 px-5 py-2.5 text-sm font-medium hover:bg-foreground/15 hover:border-foreground/25 transition-all duration-200'
                 >
                     <Home className='h-4 w-4' />
                     {isFr ? 'Accueil' : 'Home'}
