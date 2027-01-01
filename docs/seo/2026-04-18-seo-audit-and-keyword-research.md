@@ -11,11 +11,11 @@
 
 **Identité double à faire ressortir :**
 - **Concepteur Développeur d'Applications** (CDA diplômé, employé chez IPANOVA) — 4+ ans d'expérience fullstack
-- **Expert IA** depuis juillet 2025 (mission Airbus, transformation IA)
+- **Expert IA** depuis juillet 2025 (mission aéronautique, transformation IA)
 
 **Objectifs du portfolio par ordre de priorité :**
 1. **Vitrine projets personnels** (JKD Self-Defense, Atelier du Dirigeant, Wine Store, futurs projets)
-2. **Partage d'expertise technique** via blog (~1 article/mois, incluant cas d'usage Airbus anonymisés)
+2. **Partage d'expertise technique** via blog (~1 article/mois, incluant cas d'usage anonymisés)
 3. **Attirer de petites missions freelance** (apps web / sites pour PME)
 
 **Stack clé :**

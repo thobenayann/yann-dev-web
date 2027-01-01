@@ -65,8 +65,8 @@ Quatre sections dans l'ordre vertical :
 | Expert IA | `cyan` (oklch 0.75 0.18 210) | + indicateur `● En mission` pulsant (vert) |
 
 ### Bio (bilingual)
-- **FR :** "Développeur fullstack depuis 2020, j'ai fait évoluer mon expertise vers l'IA dès 2022. Aujourd'hui j'accompagne Airbus dans sa transformation IA tout en continuant à créer des applications web sur mesure chez Ipanova."
-- **EN :** "Fullstack developer since 2020, I expanded into AI expertise from 2022 onwards. Today I support Airbus in their AI transformation while continuing to build custom web applications at Ipanova."
+- **FR :** "Développeur fullstack depuis 2020, j'ai fait évoluer mon expertise vers l'IA dès 2022. Aujourd'hui j'accompagne l'adoption de l'IA dans un programme international de transformation SAP S/4HANA dans l'aéronautique, tout en continuant à créer des applications web sur mesure chez Ipanova."
+- **EN :** "Fullstack developer since 2020, I expanded into AI expertise from 2022 onwards. Today I support AI adoption in an international SAP S/4HANA transformation program in the aerospace industry, while continuing to build custom web applications at Ipanova."
 
 ---
 
@@ -96,7 +96,7 @@ Ligne verticale unique qui **change de couleur** selon la phase de carrière. Le
 | 5 | Jan 2023 | Diplôme CDA Bac+3 | Purple | Normal |
 | 6 | Oct 2023 | Poste fullstack senior Ipanova | Purple | Normal |
 | 7 | Oct 2024 | Projets IA autonomes (Make, n8n, vibe coding, apps) | Purple+Cyan fort | Normal |
-| 8 | **Juil 2025** | **Mission Airbus — Expert IA officiel** | Cyan | **Large + halo double** |
+| 8 | **Juil 2025** | **Mission aéronautique — Expert IA officiel** | Cyan | **Large + halo double** |
 | 9 | Aujourd'hui | Badge live double | Terminal | Terminal |
 
 ### Animations (Framer Motion 12 — déjà installé)
@@ -105,7 +105,7 @@ Ligne verticale unique qui **change de couleur** selon la phase de carrière. Le
 |---------|-----------|
 | Ligne verticale | `scaleY: 0→1`, `transformOrigin: top`, durée 1.5s, easing `[0.25, 0.46, 0.45, 0.94]` |
 | Nœud standard ◉ | `scale: 0→1` + `opacity` en `whileInView`, délai échelonné par index |
-| Nœud Airbus 🚀 | 2× taille standard + halo CSS `@keyframes` pulse cyan |
+| Nœud de mission 🚀 | 2× taille standard + halo CSS `@keyframes` pulse cyan |
 | Cards glassmorphiques | Slide-in `x: 30→0` + `opacity` en `whileInView` |
 
 ### Badge live (compteur dynamique)
@@ -115,7 +115,7 @@ En bas de la timeline, 3 badges calculés côté client via `useExperienceCounte
 ```
 💜  X ans Y mois  ·  Concepteur Développeur d'Applications   (depuis Oct 2021)
 🤖  X ans Y mois  ·  Curiosité & pratique IA                (depuis Déc 2022)
-🚀  X mois        ·  Expert IA — mission Airbus              (depuis Juil 2025)
+🚀  X mois        ·  Expert IA — mission aéronautique              (depuis Juil 2025)
 ```
 
 Le hook recalcule toutes les 60 secondes. Start dates hardcodées dans `timeline.ts`.
@@ -240,7 +240,7 @@ Nouvelles clés à ajouter dans `messages/fr.json` et `messages/en.json` :
     "liveCounter": {
       "cda": "Concepteur Développeur d'Applications",
       "aiCurious": "Curiosité & pratique IA",
-      "aiExpert": "Expert IA — mission Airbus"
+      "aiExpert": "Expert IA — mission aéronautique"
     }
   },
   "skills": {
@@ -267,6 +267,6 @@ Nouvelles clés à ajouter dans `messages/fr.json` et `messages/en.json` :
 | Timeline sur About (pas Homepage) | Homepage = "ce que je fais". About = "qui je suis et d'où je viens". Pas de double emploi avec BentoGrid. |
 | Ligne unique avec dégradé (pas Gantt) | Narrative > objectivité. Le dégradé purple→cyan raconte que l'IA a émergé du dev. |
 | Pas de barres de progression | Anti-pattern : subjectif, infantilisant, jamais calibré. |
-| Badge "En mission" pulsant | Signal fort qu'Airbus est une mission active, pas passée. |
+| Badge "En mission" pulsant | Signal fort que la mission est active, pas passée. |
 | Colonne Savoir-faire | Différenciateur réel vs. autres devs. Passé commercial = force. |
 | `useRef` nullable (`T \| null`) | React 19 breaking change — déjà corrigé dans l'upgrade. |

@@ -113,14 +113,14 @@ export const MILESTONES: TimelineMilestone[] = [
         size: 'normal',
     },
     {
-        id: 'airbus-mission',
+        id: 'mission-ia',
         date: new Date(2025, 6, 1), // Juillet 2025
         labelFr: 'Prise de mission : création du pôle expertise IA Ipanova',
         labelEn: 'New mission: building Ipanova AI expertise practice',
         descriptionFr:
-            "Transformation ARP USA chez Airbus : Gemini Workspace, prompt engineering, GEMs SAP/supply chain, formation de centaines d'utilisateurs, applications de visualisation de données critiques.",
+            "Programme international de transformation SAP S/4HANA dans l'aéronautique : adoption de l'IA, prompt engineering, assistants métier, formation des utilisateurs et applications de visualisation de données.",
         descriptionEn:
-            'ARP USA transformation at Airbus: Gemini Workspace, prompt engineering, SAP/supply chain GEMs, training hundreds of users, critical data visualization apps.',
+            'International SAP S/4HANA transformation program in the aerospace industry: AI adoption, prompt engineering, business assistants, user training and data visualization apps.',
         phase: 'ai-expert',
         size: 'large',
     },
