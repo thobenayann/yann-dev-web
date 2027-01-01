@@ -1,6 +1,7 @@
 import { JsonLd } from '@/components/seo/json-ld';
 import { CareerTimeline } from '@/components/ui/career-timeline';
 import { person } from '@/config/content';
+import { DEFAULT_SEO } from '@/config/seo';
 import { SITE_URL } from '@/config/site';
 import { routing } from '@/i18n/routing';
 import { breadcrumbSchema, profilePageSchema } from '@/lib/seo/schemas';
@@ -26,6 +27,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return {
         title: t('title'),
         description: t('description'),
+        openGraph: {
+            ...DEFAULT_SEO.openGraph,
+            title: t('title'),
+            description: t('description'),
+            url: `${SITE_URL}/${locale}/about`,
+        },
+        alternates: {
+            canonical: `${SITE_URL}/${locale}/about`,
+            languages: routing.locales.reduce(
+                (acc, l) => ({ ...acc, [l]: `${SITE_URL}/${l}/about` }),
+                {}
+            ),
+        },
     };
 }
 

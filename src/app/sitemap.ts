@@ -1,6 +1,7 @@
 import { routes as routesConfig } from '@/config/routes';
 import { SITE_URL } from '@/config/site';
 import { routing } from '@/i18n/routing';
+import { getPosts } from '@/lib/blog';
 import { getProjects } from '@/lib/mdx';
 import { MetadataRoute } from 'next';
 
@@ -9,8 +10,19 @@ import { MetadataRoute } from 'next';
  * @returns A sitemap configuration object that Next.js will automatically transform to XML
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    // Blog posts (none for now) – keep empty array to be extended later
-    const blogs: MetadataRoute.Sitemap = [];
+    // Blog posts per locale
+    const postsPerLocale = await Promise.all(
+        routing.locales.map(async (locale) => {
+            const posts = await getPosts(locale);
+            return posts.map((post) => ({
+                url: `${SITE_URL}/${locale}/blog/${post.slug}`,
+                lastModified: post.metadata.publishedAt,
+                changeFrequency: 'monthly' as const,
+                priority: 0.7,
+            }));
+        })
+    );
+    const blogs = postsPerLocale.flat();
 
     // Work projects per locale
     const worksPerLocale = await Promise.all(
@@ -39,16 +51,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             }))
     );
 
-    // Legal pages — noindex but included for completeness
-    const legalSlugs = ['mentions-legales', 'confidentialite'];
-    const legalPages = routing.locales.flatMap((locale) =>
-        legalSlugs.map((slug) => ({
-            url: `${SITE_URL}/${locale}/legal/${slug}`,
-            lastModified: now,
-            changeFrequency: 'yearly' as const,
-            priority: 0.1,
-        }))
-    );
-
-    return [...activeRoutes, ...blogs, ...works, ...legalPages];
+    // Legal pages are noindex, so they are left out on purpose
+    return [...activeRoutes, ...blogs, ...works];
 }
