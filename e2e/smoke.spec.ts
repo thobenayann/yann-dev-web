@@ -25,6 +25,11 @@ test.describe('Blog page', () => {
         await expect(page.locator('h1').first()).toBeVisible();
     });
 
+    test('articles are in the server HTML', async ({ request }) => {
+        const html = await (await request.get('/fr/blog')).text();
+        expect(html).toContain('href="/fr/blog/seo-with-nextjs"');
+    });
+
     test('search filters articles', async ({ page }) => {
         await page.goto('/fr/blog');
         const input = page.getByPlaceholder(/rechercher/i);
@@ -42,16 +47,11 @@ test.describe('Blog page', () => {
 
     test('tag filter updates URL', async ({ page }) => {
         await page.goto('/fr/blog');
-        // Click first tag pill (skip "Tous" which is at index 0)
-        const pills = page.getByRole('button').filter({ hasNotText: /tous|all/i });
-        if ((await pills.count()) > 0) {
-            const firstTag = pills.first();
-            const tagText = await firstTag.innerText();
-            await firstTag.click();
-            await expect(page).toHaveURL(new RegExp(`tag=${encodeURIComponent(tagText.trim())}`), {
-                timeout: 2000,
-            });
-        }
+        await page
+            .getByRole('main')
+            .getByRole('button', { name: 'SEO', exact: true })
+            .click();
+        await expect(page).toHaveURL(/tag=SEO/);
     });
 });
 

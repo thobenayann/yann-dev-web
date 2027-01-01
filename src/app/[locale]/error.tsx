@@ -4,8 +4,6 @@ import { Frown } from 'lucide-react';
 import Link from 'next/link';
 import { useEffect } from 'react';
 
-import { makeUrlsExternal } from '@/lib/helpers';
-
 interface ErrorPageProps {
     error: Error & {
         digest?: string;
@@ -32,11 +30,7 @@ const ErrorPage = ({ error, reset }: ErrorPageProps) => {
                     </h1>
                     <p className='mx-auto my-4 max-w-xl text-center text-base'>
                         Oops! Something went wrong{' '}
-                        <strong
-                            dangerouslySetInnerHTML={{
-                                __html: makeUrlsExternal(error.message),
-                            }}
-                        />
+                        <strong>{error.message}</strong>{' '}
                         It looks like there is an issue with the API request, or
                         a variable might not be properly defined. Please check
                         your code or try again later .

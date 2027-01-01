@@ -1,3 +1,4 @@
+import { DocumentShell } from '@/components/layout/document-shell';
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
 import { JsonLd } from '@/components/seo/json-ld';
@@ -13,6 +14,14 @@ import {
     setRequestLocale,
 } from 'next-intl/server';
 import { redirect } from 'next/navigation';
+
+// Regenerate static pages daily: some content depends on the current date
+// (experience counters, footer year).
+export const revalidate = 86400;
+
+export function generateStaticParams() {
+    return routing.locales.map((locale) => ({ locale }));
+}
 
 export async function generateMetadata({
     params,
@@ -67,7 +76,7 @@ export default async function LocaleLayout({
     const messages = await getMessages();
 
     return (
-        <>
+        <DocumentShell locale={locale}>
             <JsonLd data={[websiteSchema(locale), personSchema(locale)]} />
             <NextIntlClientProvider messages={messages} locale={locale}>
                 <BackgroundCursor>
@@ -78,6 +87,6 @@ export default async function LocaleLayout({
                     </div>
                 </BackgroundCursor>
             </NextIntlClientProvider>
-        </>
+        </DocumentShell>
     );
 }

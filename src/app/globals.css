@@ -170,13 +170,26 @@
     }
 }
 
-/* ── Prose dark theme customisations ─────────────────────────── */
+/* ── Prose colours, one set per theme ─────────────────────────── */
 .prose {
+    --tw-prose-body: oklch(0.37 0.01 0);
+    --tw-prose-headings: oklch(0.145 0 0);
+    --tw-prose-links: oklch(0.5 0.11 220);
+    --tw-prose-code: oklch(0.4 0.09 240);
+    --tw-prose-quotes: oklch(0.45 0.01 0);
+    --tw-prose-counters: oklch(0.5 0.01 0);
+    --tw-prose-bullets: oklch(0.65 0.01 0);
+    --tw-prose-hr: oklch(0.9 0 0);
+    --tw-prose-th-borders: oklch(0.8 0 0);
+    --tw-prose-td-borders: oklch(0.9 0 0);
+}
+
+.dark .prose {
     --tw-prose-body: oklch(0.85 0.01 0);
     --tw-prose-headings: oklch(0.98 0 0);
     --tw-prose-links: oklch(0.75 0.18 210);
     --tw-prose-code: oklch(0.85 0.05 220);
-    --tw-prose-quotes: oklch(0.7 0.01 0);
+    --tw-prose-quotes: oklch(0.75 0.01 0);
     --tw-prose-counters: oklch(0.7 0.01 0);
     --tw-prose-bullets: oklch(0.5 0.01 0);
     --tw-prose-hr: oklch(0.25 0.01 0);
@@ -188,7 +201,7 @@
     border-left: 3px solid oklch(0.541 0.281 293);
     padding-left: 1rem;
     font-style: normal;
-    color: oklch(0.75 0.01 0);
+    color: var(--tw-prose-quotes);
 }
 
 /* Shiki code blocks — background géré par CodeBlockWrapper */
