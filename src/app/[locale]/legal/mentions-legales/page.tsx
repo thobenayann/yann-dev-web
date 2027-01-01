@@ -7,6 +7,9 @@ import { ArrowLeft } from 'lucide-react';
 
 type Props = { params: Promise<{ locale: string }> };
 
+/** Update when the legal text changes. */
+const LAST_UPDATED = new Date(2026, 3, 19);
+
 export function generateStaticParams() {
     return routing.locales.map((locale) => ({ locale }));
 }
@@ -73,7 +76,7 @@ export default async function MentionsLegalesPage({ params }: Props) {
 
                         <h2>Propriété intellectuelle</h2>
                         <p>
-                            L'ensemble du contenu de ce site (textes, images, code, design) est
+                            L&apos;ensemble du contenu de ce site (textes, images, code, design) est
                             la propriété exclusive de Yann THOBENA, sauf mention contraire.
                             Toute reproduction, distribution ou utilisation sans autorisation
                             préalable est interdite.
@@ -81,21 +84,21 @@ export default async function MentionsLegalesPage({ params }: Props) {
 
                         <h2>Responsabilité</h2>
                         <p>
-                            Yann THOBENA s'efforce de maintenir les informations publiées sur
+                            Yann THOBENA s&apos;efforce de maintenir les informations publiées sur
                             ce site à jour et exactes. Il ne saurait être tenu responsable des
-                            erreurs ou omissions, ni de l'utilisation faite par des tiers des
+                            erreurs ou omissions, ni de l&apos;utilisation faite par des tiers des
                             informations présentes sur ce site.
                         </p>
 
                         <h2>Liens externes</h2>
                         <p>
                             Ce site peut contenir des liens vers des sites tiers. Yann THOBENA
-                            n'exerce aucun contrôle sur ces sites et décline toute
+                            n&apos;exerce aucun contrôle sur ces sites et décline toute
                             responsabilité quant à leur contenu.
                         </p>
 
                         <p className='text-sm text-muted-foreground'>
-                            Dernière mise à jour : {new Date().toLocaleDateString('fr-FR', {
+                            Dernière mise à jour : {LAST_UPDATED.toLocaleDateString('fr-FR', {
                                 year: 'numeric', month: 'long', day: 'numeric'
                             })}
                         </p>
@@ -151,7 +154,7 @@ export default async function MentionsLegalesPage({ params }: Props) {
 
                         <p className='text-sm text-muted-foreground'>
                             Last updated:{' '}
-                            {new Date().toLocaleDateString('en-US', {
+                            {LAST_UPDATED.toLocaleDateString('en-US', {
                                 year: 'numeric', month: 'long', day: 'numeric'
                             })}
                         </p>

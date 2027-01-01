@@ -203,7 +203,7 @@ export default async function BlogSlugPage({ params }: Props) {
                 <div className='flex flex-col lg:flex-row gap-12'>
                     {/* Article body */}
                     <article className='min-w-0 flex-1 space-y-10'>
-                        <div className='prose prose-lg prose-invert max-w-none'>
+                        <div className='prose prose-lg dark:prose-invert max-w-none'>
                             <MDXContent components={getMDXComponents()} />
                         </div>
 

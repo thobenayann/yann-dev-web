@@ -137,7 +137,7 @@ export async function ProjectDetail({ project, locale }: Props) {
             )}
 
             {MDXContent && (
-                <div className='prose prose-invert max-w-none prose-headings:tracking-tight prose-p:text-muted-foreground prose-a:text-primary'>
+                <div className='prose dark:prose-invert max-w-none prose-headings:tracking-tight prose-p:text-muted-foreground prose-a:text-primary'>
                     <MDXContent />
                 </div>
             )}

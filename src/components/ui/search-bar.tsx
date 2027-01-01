@@ -26,6 +26,27 @@ const GooeyFilter = () => (
     </svg>
 );
 
+/** Random values are drawn in event handlers, never during render. */
+const createFocusParticles = () =>
+    Array.from({ length: 18 }, () => ({
+        x: (Math.random() - 0.5) * 40,
+        y: (Math.random() - 0.5) * 40,
+        scale: Math.random() * 0.8 + 0.4,
+        duration: Math.random() * 1.5 + 1.5,
+        left: `${Math.random() * 100}%`,
+        top: `${Math.random() * 100}%`,
+    }));
+
+const createClickParticles = (origin: { x: number; y: number }) =>
+    Array.from({ length: 14 }, () => ({
+        origin,
+        x: origin.x + (Math.random() - 0.5) * 160,
+        y: origin.y + (Math.random() - 0.5) * 160,
+        scale: Math.random() * 0.8 + 0.2,
+        duration: Math.random() * 0.8 + 0.5,
+        background: `rgba(${Math.floor(Math.random() * 255)},${Math.floor(Math.random() * 200) + 55},${Math.floor(Math.random() * 255)},0.8)`,
+    }));
+
 interface SearchBarProps {
     placeholder?: string;
     suggestions?: string[];
@@ -45,7 +66,12 @@ export function SearchBar({
     const [isAnimating, setIsAnimating] = useState(false);
     const [filteredSuggestions, setFilteredSuggestions] = useState<string[]>([]);
     const [isClicked, setIsClicked] = useState(false);
-    const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+    const [focusParticles, setFocusParticles] = useState<
+        ReturnType<typeof createFocusParticles>
+    >([]);
+    const [clickParticles, setClickParticles] = useState<
+        ReturnType<typeof createClickParticles>
+    >([]);
 
     const isUnsupportedBrowser = useMemo(() => {
         if (typeof window === 'undefined') return false;
@@ -94,16 +120,19 @@ export function SearchBar({
         }
     };
 
-    const handleMouseMove = (e: React.MouseEvent) => {
-        if (isFocused) {
-            const rect = e.currentTarget.getBoundingClientRect();
-            setMousePosition({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-        }
+    const handleFocus = () => {
+        setFocusParticles(createFocusParticles());
+        setIsFocused(true);
     };
 
     const handleClick = (e: React.MouseEvent) => {
         const rect = e.currentTarget.getBoundingClientRect();
-        setMousePosition({ x: e.clientX - rect.left, y: e.clientY - rect.top });
+        setClickParticles(
+            createClickParticles({
+                x: e.clientX - rect.left,
+                y: e.clientY - rect.top,
+            })
+        );
         setIsClicked(true);
         setTimeout(() => setIsClicked(false), 800);
     };
@@ -136,46 +165,46 @@ export function SearchBar({
         }),
     };
 
-    const particles = Array.from({ length: isFocused ? 18 : 0 }, (_, i) => (
+    const focusParticleElements = focusParticles.map((particle, i) => (
         <motion.div
             key={i}
             initial={{ scale: 0 }}
             animate={{
-                x: [0, (Math.random() - 0.5) * 40],
-                y: [0, (Math.random() - 0.5) * 40],
-                scale: [0, Math.random() * 0.8 + 0.4],
+                x: [0, particle.x],
+                y: [0, particle.y],
+                scale: [0, particle.scale],
                 opacity: [0, 0.8, 0],
             }}
             transition={{
-                duration: Math.random() * 1.5 + 1.5,
+                duration: particle.duration,
                 ease: 'easeInOut',
                 repeat: Number.POSITIVE_INFINITY,
                 repeatType: 'reverse',
             }}
             className='absolute w-3 h-3 rounded-full bg-gradient-to-r from-purple-400 to-pink-400'
             style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
+                left: particle.left,
+                top: particle.top,
                 filter: 'blur(2px)',
             }}
         />
     ));
 
-    const clickParticles = isClicked
-        ? Array.from({ length: 14 }, (_, i) => (
+    const clickParticleElements = isClicked
+        ? clickParticles.map((particle, i) => (
               <motion.div
                   key={`click-${i}`}
-                  initial={{ x: mousePosition.x, y: mousePosition.y, scale: 0, opacity: 1 }}
+                  initial={{ ...particle.origin, scale: 0, opacity: 1 }}
                   animate={{
-                      x: mousePosition.x + (Math.random() - 0.5) * 160,
-                      y: mousePosition.y + (Math.random() - 0.5) * 160,
-                      scale: Math.random() * 0.8 + 0.2,
+                      x: particle.x,
+                      y: particle.y,
+                      scale: particle.scale,
                       opacity: [1, 0],
                   }}
-                  transition={{ duration: Math.random() * 0.8 + 0.5, ease: 'easeOut' }}
+                  transition={{ duration: particle.duration, ease: 'easeOut' }}
                   className='absolute w-3 h-3 rounded-full'
                   style={{
-                      background: `rgba(${Math.floor(Math.random() * 255)},${Math.floor(Math.random() * 200) + 55},${Math.floor(Math.random() * 255)},0.8)`,
+                      background: particle.background,
                       boxShadow: '0 0 8px rgba(255,255,255,0.8)',
                   }}
               />
@@ -191,7 +220,6 @@ export function SearchBar({
                 initial={{ width: '280px' }}
                 animate={{ width: isFocused ? '400px' : '280px', scale: isFocused ? 1.02 : 1 }}
                 transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-                onMouseMove={handleMouseMove}
             >
                 <motion.div
                     className={cn(
@@ -229,7 +257,7 @@ export function SearchBar({
                         className='absolute inset-0 overflow-hidden rounded-full -z-5'
                         style={{ filter: isUnsupportedBrowser ? 'none' : 'url(#gooey-effect)' }}
                     >
-                        {particles}
+                        {isFocused && focusParticleElements}
                     </div>
 
                     {isClicked && (
@@ -249,7 +277,7 @@ export function SearchBar({
                         </>
                     )}
 
-                    {clickParticles}
+                    {clickParticleElements}
 
                     {/* Search icon */}
                     <motion.div
@@ -279,7 +307,7 @@ export function SearchBar({
                         placeholder={placeholder}
                         value={searchQuery}
                         onChange={handleSearch}
-                        onFocus={() => setIsFocused(true)}
+                        onFocus={handleFocus}
                         onBlur={() => setTimeout(() => setIsFocused(false), 200)}
                         className={cn(
                             'w-full py-3 bg-transparent outline-none placeholder:text-muted-foreground/50 font-medium text-sm relative z-10',

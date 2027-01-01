@@ -7,6 +7,9 @@ import { ArrowLeft } from 'lucide-react';
 
 type Props = { params: Promise<{ locale: string }> };
 
+/** Update when the legal text changes. */
+const LAST_UPDATED = new Date(2026, 3, 19);
+
 export function generateStaticParams() {
     return routing.locales.map((locale) => ({ locale }));
 }
@@ -56,12 +59,12 @@ export default async function ConfidentialitePage({ params }: Props) {
                         <p>
                             Ce site portfolio ne collecte aucune donnée personnelle via des
                             formulaires ou comptes utilisateurs. Aucun cookie de traçage ni
-                            outil d'analyse comportementale n'est utilisé.
+                            outil d&apos;analyse comportementale n&apos;est utilisé.
                         </p>
 
                         <h2>Données de navigation</h2>
                         <p>
-                            L'hébergeur <strong>Vercel Inc.</strong> peut collecter
+                            L&apos;hébergeur <strong>Vercel Inc.</strong> peut collecter
                             automatiquement des données techniques de navigation (adresse IP,
                             navigateur, pages visitées) à des fins de fonctionnement et de
                             sécurité du service. Ces données sont soumises à la{' '}
@@ -79,14 +82,14 @@ export default async function ConfidentialitePage({ params }: Props) {
                         <p>
                             Lorsque vous utilisez les liens de contact (email, LinkedIn),
                             vous êtes redirigé vers des services tiers dont les politiques de
-                            confidentialité leur sont propres. Aucune donnée n'est interceptée
+                            confidentialité leur sont propres. Aucune donnée n&apos;est interceptée
                             ou stockée par ce site.
                         </p>
 
                         <h2>Vos droits (RGPD)</h2>
                         <p>
                             Conformément au Règlement Général sur la Protection des Données
-                            (RGPD), vous disposez d'un droit d'accès, de rectification et de
+                            (RGPD), vous disposez d&apos;un droit d&apos;accès, de rectification et de
                             suppression de vos données. Pour exercer ces droits, contactez :{' '}
                             <a href='mailto:thobena.yann@gmail.com'>
                                 thobena.yann@gmail.com
@@ -97,12 +100,12 @@ export default async function ConfidentialitePage({ params }: Props) {
                         <p>
                             Ce site utilise uniquement des cookies techniques strictement
                             nécessaires au fonctionnement (préférence de thème clair/sombre).
-                            Aucun cookie publicitaire ou de profilage n'est déposé.
+                            Aucun cookie publicitaire ou de profilage n&apos;est déposé.
                         </p>
 
                         <p className='text-sm text-muted-foreground'>
                             Dernière mise à jour :{' '}
-                            {new Date().toLocaleDateString('fr-FR', {
+                            {LAST_UPDATED.toLocaleDateString('fr-FR', {
                                 year: 'numeric',
                                 month: 'long',
                                 day: 'numeric',
@@ -129,7 +132,7 @@ export default async function ConfidentialitePage({ params }: Props) {
                                 target='_blank'
                                 rel='noopener noreferrer'
                             >
-                                Vercel's privacy policy
+                                Vercel&apos;s privacy policy
                             </a>
                             .
                         </p>
@@ -160,7 +163,7 @@ export default async function ConfidentialitePage({ params }: Props) {
 
                         <p className='text-sm text-muted-foreground'>
                             Last updated:{' '}
-                            {new Date().toLocaleDateString('en-US', {
+                            {LAST_UPDATED.toLocaleDateString('en-US', {
                                 year: 'numeric',
                                 month: 'long',
                                 day: 'numeric',

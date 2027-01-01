@@ -1,4 +1,4 @@
-import { BlogFilters } from '@/components/blog/blog-filters';
+import { BlogFilters, BlogFiltersView } from '@/components/blog/blog-filters';
 import { SITE_URL } from '@/config/site';
 import { routing } from '@/i18n/routing';
 import { getPosts } from '@/lib/blog';
@@ -45,6 +45,14 @@ export default async function BlogPage({ params }: Props) {
     // Unique tags from posts
     const tags = [...new Set(posts.map((p) => p.metadata.tag))];
 
+    const filterProps = {
+        posts,
+        locale,
+        tags,
+        allLabel: t('filters.all'),
+        readLabel: t('readMore'),
+    };
+
     return (
         <main className='container mx-auto px-6 md:px-10 pt-24 pb-20 space-y-12'>
             {/* Hero header */}
@@ -58,14 +66,8 @@ export default async function BlogPage({ params }: Props) {
             </header>
 
             {/* Filters + articles — Suspense required for useSearchParams */}
-            <Suspense>
-                <BlogFilters
-                    posts={posts}
-                    locale={locale}
-                    tags={tags}
-                    allLabel={t('filters.all')}
-                    readLabel={t('readMore')}
-                />
+            <Suspense fallback={<BlogFiltersView {...filterProps} />}>
+                <BlogFilters {...filterProps} />
             </Suspense>
         </main>
     );

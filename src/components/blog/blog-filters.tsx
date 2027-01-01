@@ -31,19 +31,38 @@ function sanitizeQ(raw: string | null): string {
     return raw.replace(/[<>"'`]/g, '').slice(0, 200);
 }
 
-export function BlogFilters({ posts, locale, tags, allLabel, readLabel }: Props) {
+/** Reads the initial filters from the URL. Must be wrapped in <Suspense>. */
+export function BlogFilters(props: Props) {
+    const searchParams = useSearchParams();
+    const tag = searchParams.get('tag');
+
+    // Whitelist tag, sanitize q
+    return (
+        <BlogFiltersView
+            {...props}
+            initialTag={tag && props.tags.includes(tag) ? tag : null}
+            initialQuery={sanitizeQ(searchParams.get('q'))}
+        />
+    );
+}
+
+/**
+ * Does not read the search params, so it can be prerendered. Used as the
+ * Suspense fallback to keep the articles in the static HTML for crawlers.
+ */
+export function BlogFiltersView({
+    posts,
+    locale,
+    tags,
+    allLabel,
+    readLabel,
+    initialTag = null,
+    initialQuery = '',
+}: Props & { initialTag?: string | null; initialQuery?: string }) {
     const router = useRouter();
     const pathname = usePathname();
-    const searchParams = useSearchParams();
-
-    // Initialise from URL — whitelist tag, sanitize q
-    const [activeTag, setActiveTag] = useState<string | null>(() => {
-        const t = searchParams.get('tag');
-        return t && tags.includes(t) ? t : null;
-    });
-    const [searchQuery, setSearchQuery] = useState(() =>
-        sanitizeQ(searchParams.get('q'))
-    );
+    const [activeTag, setActiveTag] = useState(initialTag);
+    const [searchQuery, setSearchQuery] = useState(initialQuery);
 
     // Suggestions = post titles + tags (deduplicated)
     const suggestions = [...new Set([...posts.map((p) => p.metadata.title), ...tags])];
