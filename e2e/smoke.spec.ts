@@ -74,6 +74,19 @@ test.describe('404 page', () => {
     });
 });
 
+// ── Canonical URLs ────────────────────────────────────────────────────────────
+test.describe('Canonical URLs', () => {
+    for (const path of ['/fr', '/en', '/fr/about', '/en/blog', '/fr/work']) {
+        test(`${path} points to itself on www`, async ({ page }) => {
+            await page.goto(path);
+            await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+                'href',
+                `https://www.yanndevweb.com${path}`
+            );
+        });
+    }
+});
+
 // ── Sitemap ───────────────────────────────────────────────────────────────────
 test.describe('Sitemap', () => {
     test('lists blog posts and skips noindex pages', async ({ request }) => {

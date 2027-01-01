@@ -29,6 +29,7 @@ export async function generateMetadata({
         description,
         openGraph: {
             ...DEFAULT_SEO.openGraph,
+            url: `${SITE_URL}/${locale}`,
             title,
             description,
             images: [
@@ -45,7 +46,7 @@ export async function generateMetadata({
             images: [ogImage],
         },
         alternates: {
-            canonical: SITE_URL,
+            canonical: `${SITE_URL}/${locale}`,
             languages: routing.locales.reduce(
                 (acc, locale) => ({
                     ...acc,
