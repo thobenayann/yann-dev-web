@@ -1,7 +1,8 @@
+import { GithubIcon, LinkedinIcon } from '@/components/ui/brand-icons';
 import { person } from '@/config/content';
 import { SITE_URL } from '@/config/site';
 import { cn } from '@/lib/utils';
-import { Github, Linkedin, Mail } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 
@@ -11,12 +12,12 @@ const socialLinks = (email: string) => [
     {
         label: 'GitHub',
         href: 'https://github.com/thobenayann',
-        icon: <Github className='h-4 w-4' />,
+        icon: <GithubIcon className='h-4 w-4' />,
     },
     {
         label: 'LinkedIn',
         href: 'https://www.linkedin.com/in/yann-thobena/',
-        icon: <Linkedin className='h-4 w-4' />,
+        icon: <LinkedinIcon className='h-4 w-4' />,
     },
     {
         label: 'Email',
@@ -74,7 +75,7 @@ export async function Footer({ locale }: Props) {
                                     target={s.href.startsWith('mailto') ? undefined : '_blank'}
                                     rel='noopener noreferrer'
                                     aria-label={s.label}
-                                    className='flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-muted-foreground hover:border-white/20 hover:text-foreground hover:bg-white/10 transition-all duration-200'
+                                    className='flex h-8 w-8 items-center justify-center rounded-lg border border-foreground/10 bg-foreground/5 text-muted-foreground hover:border-foreground/20 hover:text-foreground hover:bg-foreground/10 transition-all duration-200'
                                 >
                                     {s.icon}
                                 </a>

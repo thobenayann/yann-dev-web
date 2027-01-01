@@ -36,7 +36,7 @@ export default function RootNotFound() {
 
                 <Link
                     href='/fr'
-                    className='inline-flex items-center gap-2 rounded-xl bg-white/10 border border-white/15 px-5 py-2.5 text-sm font-medium hover:bg-white/15 transition-all duration-200'
+                    className='inline-flex items-center gap-2 rounded-xl bg-foreground/10 border border-foreground/15 px-5 py-2.5 text-sm font-medium hover:bg-foreground/15 transition-all duration-200'
                 >
                     Retour / Home
                 </Link>
