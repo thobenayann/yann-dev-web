@@ -27,11 +27,11 @@ const NODE_STYLES: Record<TimelinePhase, string> = {
 };
 
 const DATE_COLOR: Record<TimelinePhase, string> = {
-    formation: 'text-teal-400',
-    'cda-transition': 'text-purple-400',
-    cda: 'text-purple-400',
-    'ai-curious': 'text-cyan-400',
-    'ai-expert': 'text-cyan-300',
+    formation: 'text-teal-700 dark:text-teal-400',
+    'cda-transition': 'text-purple-700 dark:text-purple-400',
+    cda: 'text-purple-700 dark:text-purple-400',
+    'ai-curious': 'text-cyan-700 dark:text-cyan-400',
+    'ai-expert': 'text-cyan-700 dark:text-cyan-300',
 };
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -117,10 +117,10 @@ function MilestoneCard({
                 spotlightColor={spotColor}
                 className={cn(
                     'h-full rounded-xl border p-5 md:p-6',
-                    'bg-white/5 backdrop-blur-sm',
-                    'border-white/10',
-                    'hover:bg-white/10 transition-colors duration-200',
-                    milestone.size === 'large' && 'border-cyan-400/30 bg-cyan-950/20'
+                    'bg-foreground/5 backdrop-blur-sm',
+                    'border-foreground/10',
+                    'hover:bg-foreground/10 transition-colors duration-200',
+                    milestone.size === 'large' && 'border-cyan-400/30 bg-cyan-400/10 dark:bg-cyan-950/20'
                 )}
             >
                 <p
@@ -132,7 +132,7 @@ function MilestoneCard({
                     {formatDate(milestone.date, locale)}
                 </p>
                 <h3 className='text-base font-semibold text-foreground mb-1.5 leading-snug flex items-center gap-1.5'>
-                    {milestone.size === 'large' && <Rocket className='h-4 w-4 text-cyan-400 flex-shrink-0' />}
+                    {milestone.size === 'large' && <Rocket className='h-4 w-4 text-cyan-700 dark:text-cyan-400 flex-shrink-0' />}
                     {label}
                 </h3>
                 <p className='text-sm text-muted-foreground leading-relaxed'>
@@ -153,7 +153,7 @@ export function CareerTimeline() {
             {/* Jalons — relative container confines the absolute lines */}
             <div className='relative space-y-8'>
                 {/* Ligne de fond */}
-                <div className='absolute left-[7px] top-0 bottom-0 w-px bg-white/10' />
+                <div className='absolute left-[7px] top-0 bottom-0 w-px bg-foreground/10' />
 
                 {/* Ligne colorée animée */}
                 <motion.div

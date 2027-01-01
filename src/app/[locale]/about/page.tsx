@@ -95,9 +95,9 @@ function PillTag({
     color: 'purple' | 'cyan' | 'neutral';
 }) {
     const colorClass = {
-        purple: 'bg-purple-500/10 text-purple-300 border-purple-500/20',
-        cyan: 'bg-cyan-400/10 text-cyan-300 border-cyan-400/20',
-        neutral: 'bg-white/5 text-muted-foreground border-white/10',
+        purple: 'bg-purple-500/10 text-purple-700 dark:text-purple-300 border-purple-500/20',
+        cyan: 'bg-cyan-400/10 text-cyan-700 dark:text-cyan-300 border-cyan-400/20',
+        neutral: 'bg-foreground/5 text-muted-foreground border-foreground/10',
     }[color];
 
     return (
@@ -138,7 +138,7 @@ export default async function AboutPage({ params }: Props) {
                     alt={person.name}
                     width={80}
                     height={80}
-                    className='rounded-full border-2 border-white/10 flex-shrink-0'
+                    className='rounded-full border-2 border-foreground/10 flex-shrink-0'
                 />
                 <div className='space-y-3'>
                     <h1 className='text-3xl font-bold tracking-tight'>
@@ -150,14 +150,14 @@ export default async function AboutPage({ params }: Props) {
 
                     {/* Badges de rôle */}
                     <div className='flex flex-wrap gap-2'>
-                        <span className='inline-flex items-center gap-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 px-3 py-1 text-sm font-medium text-purple-300'>
+                        <span className='inline-flex items-center gap-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 px-3 py-1 text-sm font-medium text-purple-700 dark:text-purple-300'>
                             <Code2 className='h-3.5 w-3.5' /> {t('hero.roles.cda')}
                         </span>
-                        <span className='inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-sm font-medium text-cyan-300'>
+                        <span className='inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-sm font-medium text-cyan-700 dark:text-cyan-300'>
                             <Bot className='h-3.5 w-3.5' /> {t('hero.roles.ai')}
                             <span className='flex items-center gap-1 ml-1'>
                                 <span className='h-1.5 w-1.5 rounded-full bg-green-400 animate-pulse' />
-                                <span className='text-xs text-green-400'>
+                                <span className='text-xs text-green-700 dark:text-green-400'>
                                     {t('hero.roles.aiStatus')}
                                 </span>
                             </span>
@@ -226,9 +226,9 @@ export default async function AboutPage({ params }: Props) {
                         <div className='absolute inset-0 rounded-2xl bg-gradient-to-b from-purple-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300' />
                         <div className='relative flex items-center gap-3 mb-6'>
                             <div className='flex h-12 w-12 items-center justify-center rounded-xl bg-purple-500/15 border border-purple-500/30 group-hover:bg-purple-500/25 group-hover:shadow-[0_0_20px_oklch(0.541_0.281_293/0.4)] transition-all duration-300'>
-                                <Code2 className='h-6 w-6 text-purple-400' />
+                                <Code2 className='h-6 w-6 text-purple-700 dark:text-purple-400' />
                             </div>
-                            <h3 className='text-base font-semibold text-purple-300'>
+                            <h3 className='text-base font-semibold text-purple-700 dark:text-purple-300'>
                                 {t('skills.dev')}
                             </h3>
                         </div>
@@ -244,9 +244,9 @@ export default async function AboutPage({ params }: Props) {
                         <div className='absolute inset-0 rounded-2xl bg-gradient-to-b from-cyan-400/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300' />
                         <div className='relative flex items-center gap-3 mb-6'>
                             <div className='flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-400/15 border border-cyan-400/30 group-hover:bg-cyan-400/25 group-hover:shadow-[0_0_20px_oklch(0.75_0.18_210/0.4)] transition-all duration-300'>
-                                <Bot className='h-6 w-6 text-cyan-400' />
+                                <Bot className='h-6 w-6 text-cyan-700 dark:text-cyan-400' />
                             </div>
-                            <h3 className='text-base font-semibold text-cyan-300'>
+                            <h3 className='text-base font-semibold text-cyan-700 dark:text-cyan-300'>
                                 {t('skills.ai')}
                             </h3>
                         </div>
@@ -258,10 +258,10 @@ export default async function AboutPage({ params }: Props) {
                     </SpotlightCard>
 
                     {/* Savoir-faire */}
-                    <SpotlightCard spotlightColor='rgba(255,255,255,0.07)' className='group relative rounded-2xl border border-white/10 bg-gradient-to-b from-white/8 via-white/4 to-transparent p-6 backdrop-blur-sm hover:border-white/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_-8px_rgba(255,255,255,0.08)]'>
-                        <div className='absolute inset-0 rounded-2xl bg-gradient-to-b from-white/4 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300' />
+                    <SpotlightCard spotlightColor='rgba(255,255,255,0.07)' className='group relative rounded-2xl border border-foreground/10 bg-gradient-to-b from-foreground/8 via-foreground/4 to-transparent p-6 backdrop-blur-sm hover:border-foreground/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_40px_-8px_rgba(255,255,255,0.08)]'>
+                        <div className='absolute inset-0 rounded-2xl bg-gradient-to-b from-foreground/4 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300' />
                         <div className='relative flex items-center gap-3 mb-6'>
-                            <div className='flex h-12 w-12 items-center justify-center rounded-xl bg-white/8 border border-white/15 group-hover:bg-white/15 group-hover:shadow-[0_0_20px_rgba(255,255,255,0.1)] transition-all duration-300'>
+                            <div className='flex h-12 w-12 items-center justify-center rounded-xl bg-foreground/8 border border-foreground/15 group-hover:bg-foreground/15 group-hover:shadow-[0_0_20px_rgba(255,255,255,0.1)] transition-all duration-300'>
                                 <Users className='h-6 w-6 text-muted-foreground group-hover:text-foreground/80 transition-colors' />
                             </div>
                             <h3 className='text-base font-semibold text-foreground/70 group-hover:text-foreground/90 transition-colors'>
@@ -293,7 +293,7 @@ export default async function AboutPage({ params }: Props) {
                     </Link>
                     <Link
                         href='mailto:thobena.yann@gmail.com'
-                        className='inline-flex items-center gap-2 rounded-lg border border-white/20 px-5 py-2.5 text-sm font-medium hover:bg-white/5 transition-colors'
+                        className='inline-flex items-center gap-2 rounded-lg border border-foreground/20 px-5 py-2.5 text-sm font-medium hover:bg-foreground/5 transition-colors'
                     >
                         <Mail className='h-4 w-4' />
                         {t('cta.email')}
