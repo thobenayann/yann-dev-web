@@ -237,14 +237,14 @@ export const MILESTONES: TimelineMilestone[] = [
         size: 'normal',
     },
     {
-        id: 'airbus-mission',
+        id: 'mission-ia',
         date: new Date(2025, 6, 1), // Juillet 2025
-        labelFr: 'Mission Airbus — Expert IA officiel',
-        labelEn: 'Airbus Mission — Official AI Expert',
+        labelFr: 'Mission aéronautique — Expert IA officiel',
+        labelEn: 'Aerospace Mission — Official AI Expert',
         descriptionFr:
-            "Transformation ARP USA chez Airbus : Gemini Workspace, prompt engineering, GEMs SAP/supply chain, formation de centaines d'utilisateurs, applications de visualisation de données critiques.",
+            "Programme international de transformation SAP S/4HANA dans l'aéronautique : adoption de l'IA, prompt engineering, assistants métier, formation des utilisateurs et applications de visualisation de données.",
         descriptionEn:
-            'ARP USA transformation at Airbus: Gemini Workspace, prompt engineering, SAP/supply chain GEMs, training hundreds of users, critical data visualization apps.',
+            'International SAP S/4HANA transformation program in the aerospace industry: AI adoption, prompt engineering, business assistants, user training and data visualization apps.',
         phase: 'ai-expert',
         size: 'large',
     },
@@ -270,8 +270,8 @@ export const EXPERIENCE_TRACKS: ExperienceTrack[] = [
     {
         id: 'ai-expert',
         startDate: new Date(2025, 6, 1), // Juillet 2025
-        labelFr: 'Expert IA — mission Airbus',
-        labelEn: 'AI Expert — Airbus mission',
+        labelFr: 'Expert IA — mission aéronautique',
+        labelEn: 'AI Expert — aerospace mission',
         color: 'cyan',
         emoji: '🚀',
     },
@@ -445,7 +445,7 @@ function TimelineNode({
                 stiffness: 300,
             }}
         >
-            {/* Halo pulsant pour le nœud Airbus */}
+            {/* Halo pulsant pour le nœud de mission */}
             {isLarge && (
                 <span className='absolute inset-0 rounded-full bg-cyan-400 opacity-40 animate-ping' />
             )}
@@ -634,7 +634,7 @@ Remplacer le bloc `"About"` existant par :
     "title": "À propos de moi",
     "description": "Découvrez Yann THOBENA, Concepteur Développeur d'Applications & Expert IA basé à Toulouse, France",
     "hero": {
-        "bio": "Développeur fullstack depuis 2020, j'ai fait évoluer mon expertise vers l'IA dès 2022. Aujourd'hui j'accompagne Airbus dans sa transformation IA tout en continuant à créer des applications web sur mesure chez Ipanova.",
+        "bio": "Développeur fullstack depuis 2020, j'ai fait évoluer mon expertise vers l'IA dès 2022. Aujourd'hui j'accompagne l'adoption de l'IA dans un programme international de transformation SAP S/4HANA dans l'aéronautique, tout en continuant à créer des applications web sur mesure chez Ipanova.",
         "location": "Toulouse, France · IPANOVA",
         "roles": {
             "cda": "Concepteur Développeur d'Applications",
@@ -669,7 +669,7 @@ Remplacer le bloc `"About"` existant par :
     "title": "About Me",
     "description": "Meet Yann THOBENA, Application Designer & Developer and AI Expert based in Toulouse, France",
     "hero": {
-        "bio": "Fullstack developer since 2020, I expanded into AI expertise from 2022 onwards. Today I support Airbus in their AI transformation while continuing to build custom web applications at Ipanova.",
+        "bio": "Fullstack developer since 2020, I expanded into AI expertise from 2022 onwards. Today I support AI adoption in an international SAP S/4HANA transformation program in the aerospace industry, while continuing to build custom web applications at Ipanova.",
         "location": "Toulouse, France · IPANOVA",
         "roles": {
             "cda": "Application Designer & Developer",
@@ -969,7 +969,7 @@ Ouvrir `http://localhost:3000/fr/about` et vérifier :
 - Hero Bio avec les deux badges (purple CDA + cyan Expert IA avec point vert)
 - Timeline avec 8 nœuds colorés et animation au scroll
 - Badges live "X ans Y mois" en bas de la timeline
-- Nœud Airbus plus grand avec animation ping cyan
+- Nœud de mission plus grand avec animation ping cyan
 - 3 colonnes de compétences
 - CTA avec boutons LinkedIn et Email
 
@@ -997,7 +997,7 @@ git commit -m "feat: build complete About page with hero bio, neon career timeli
 | Page About 4 sections | Task 7 ✅ |
 | Hero Bio (avatar, badges, bio, socials) | Task 7 ✅ |
 | Badge "En mission" pulsant | Task 7 ✅ |
-| Nœud Airbus large + halo | Task 5 ✅ |
+| Nœud de mission large + halo | Task 5 ✅ |
 | 3 colonnes compétences (pill tags) | Task 7 ✅ |
 | CTA LinkedIn + Email | Task 7 ✅ |
 | Pas de barres de progression | Task 7 ✅ (pill tags uniquement) |
